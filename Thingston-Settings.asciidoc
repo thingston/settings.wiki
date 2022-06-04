@@ -1,0 +1,70 @@
+A simple but effective read-only settings package for PHP 8.1.
+# Basic Usage
+```php
+<?php
+use Thingston\Settings\Settings;
+
+$settings = new Settings([
+    'foo' => 'bar',
+    'baz' => 'bee',
+]);
+
+if ($settings->has('foo')) {
+    $foo = $settings->get('foo');
+}
+```
+> Settings keys MUST be a non-empty string.
+
+> Settings values may contain:
+> * Scalar values (string, integer, double, boolean)
+> * Arrays
+> * Other instances of SettingsInterface.
+
+# Merging Settings
+Every instance of Settings can't be changed. However it's possible to merge a couple of instances or arrays into a new Settings object.
+```php
+<?php
+use Thingston\Settings\Settings;
+
+$settings1 = new Settings([
+    'foo' => 'bar',
+    'baz' => false,
+    'settings' => new Settings(['foo' => 'bar']),
+    'array' => ['first' => 1, 2],
+]);
+
+$settings2 = new Settings([
+    'baz' => true,
+    'settings' => new Settings(['baz' => 'bee']),
+    'array' => ['first' => 1, 'second' => 2, 4],
+]);
+
+$settings = Settings::merge($settings1, $settings2);
+```
+When merging the late instance takes precedence over the former overwriting any existing values, adding new but keeping those from the original instance which are not present in the new object. 
+
+In the of elements containing arrays or other instances of Settings these become merged themselves.
+
+# Using the Factory
+A SettingsFactory class is also provided to help the creation of Settings instances.
+
+## From Array
+```php
+<?php
+use Thingston\Settings\SettingsFactory;
+
+$settings = SettingsFactory::create([ ... ]);
+```
+## From File
+```php
+// config.php
+
+return [ ... ];
+```
+
+```php
+<?php
+use Thingston\Settings\SettingsFactory;
+
+$settings = SettingsFactory::fromFile('config.php');
+```
