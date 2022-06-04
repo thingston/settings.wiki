@@ -66,6 +66,7 @@ $settings = SettingsFactory::create([ ... ]);
 ## From File
 
 ```php
+<?php
 // config.php
 
 return [ ... ];
@@ -76,4 +77,24 @@ return [ ... ];
 use Thingston\Settings\SettingsFactory;
 
 $settings = SettingsFactory::fromFile('config.php');
+```
+
+## From Directory
+
+This method loads all PHP files inside a given directory as elements of final Settings instance.
+
+```php
+<?php
+use Thingston\Settings\SettingsFactory;
+
+$settings = SettingsFactory::fromDir('/path/to/config');
+```
+
+Switching the `$recoursive` argument to `true` all sub-directories will be included as well.
+
+```php
+<?php
+use Thingston\Settings\SettingsFactory;
+
+$settings = SettingsFactory::fromDir('/path/to/config', true);
 ```
