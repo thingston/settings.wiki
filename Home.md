@@ -1,1 +1,0 @@
-A simple but effective read-only settings package for PHP 8.1.
