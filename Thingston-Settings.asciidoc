@@ -1,5 +1,7 @@
 A simple but effective read-only settings package for PHP 8.1.
+
 # Basic Usage
+
 ```php
 <?php
 use Thingston\Settings\Settings;
@@ -13,6 +15,7 @@ if ($settings->has('foo')) {
     $foo = $settings->get('foo');
 }
 ```
+
 > Settings keys MUST be a non-empty string.
 
 > Settings values may contain:
@@ -22,6 +25,7 @@ if ($settings->has('foo')) {
 
 # Merging Settings
 Every instance of Settings can't be changed. However it's possible to merge a couple of instances or arrays into a new Settings object.
+
 ```php
 <?php
 use Thingston\Settings\Settings;
@@ -41,21 +45,26 @@ $settings2 = new Settings([
 
 $settings = Settings::merge($settings1, $settings2);
 ```
+
 When merging the late instance takes precedence over the former overwriting any existing values, adding new but keeping those from the original instance which are not present in the new object. 
 
 In the of elements containing arrays or other instances of Settings these become merged themselves.
 
 # Using the Factory
+
 A SettingsFactory class is also provided to help the creation of Settings instances.
 
 ## From Array
+
 ```php
 <?php
 use Thingston\Settings\SettingsFactory;
 
 $settings = SettingsFactory::create([ ... ]);
 ```
+
 ## From File
+
 ```php
 // config.php
 
