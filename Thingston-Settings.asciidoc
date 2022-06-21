@@ -24,11 +24,12 @@ if ($settings->has('foo')) {
 > * Other instances of SettingsInterface.
 
 # Merging Settings
-Every instance of Settings can't be changed. However it's possible to merge a couple of instances or arrays into a new Settings object.
+Every instance of Settings can't be changed. However it's possible to merge a couple of instances or arrays into a new Settings object using the `SettingsFactory`.
 
 ```php
 <?php
 use Thingston\Settings\Settings;
+use Thingston\Settings\SettingsFactory;
 
 $settings1 = new Settings([
     'foo' => 'bar',
@@ -43,12 +44,12 @@ $settings2 = new Settings([
     'array' => ['first' => 1, 'second' => 2, 4],
 ]);
 
-$settings = Settings::merge($settings1, $settings2);
+$settings = SettingsFactory::merge($settings1, $settings2);
 ```
 
 When merging the late instance takes precedence over the former overwriting any existing values, adding new but keeping those from the original instance which are not present in the new object. 
 
-In the of elements containing arrays or other instances of Settings these become merged themselves.
+In the case of elements containing arrays or other instances of Settings these become merged themselves.
 
 # Using the Factory
 
